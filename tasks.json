@@ -1,0 +1,272 @@
+[
+  {
+    "id": "A01",
+    "bucket": "clear",
+    "description": "Change the label on the React project creation button from \"Create\" to \"Create project\". No behavior, API, or styling changes are required.",
+    "label": "low",
+    "justification": "This is a localized UI copy change with no backend, database, or behavior impact.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "A02",
+    "bucket": "clear",
+    "description": "Show the existing `created_at` timestamp returned by the Django projects API in the React project detail header. The field already exists in the serializer response.",
+    "label": "low",
+    "justification": "The work is limited to rendering an existing API field in one React view.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "A03",
+    "bucket": "clear",
+    "description": "Add a required-field error message below the existing React email input when the current form validation reports an empty value. Do not change the Django API or database.",
+    "label": "low",
+    "justification": "This is a small frontend-only validation display change using existing validation state.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "A04",
+    "bucket": "clear",
+    "description": "Add server-side filtering for projects by status. The React list should send a `status` query parameter, and the Django view should filter the existing `status` field in Postgres.",
+    "label": "medium",
+    "justification": "This requires coordinated React and Django changes, but it uses an existing field and has bounded data risk.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "A05",
+    "bucket": "clear",
+    "description": "Add a `preferred_contact_method` field to customer profiles with choices for email, phone, and SMS. Include the Django model field, serializer validation, and a React dropdown; existing customers should default to email.",
+    "label": "medium",
+    "justification": "This is a bounded schema/API/UI change with a simple default and no complex historical data transformation.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "A06",
+    "bucket": "clear",
+    "description": "Add a manager-only permission check to the existing Django endpoint that exports project summaries. Show a disabled export button with a tooltip in React for non-managers.",
+    "label": "medium",
+    "justification": "The task touches permissions across backend and frontend, but the scope is narrow and uses an existing endpoint.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "A07",
+    "bucket": "clear",
+    "description": "Implement project list pagination end to end. Add limit/offset handling to the Django API, return total counts, and update the React table controls.",
+    "label": "medium",
+    "justification": "This is multi-file frontend-backend coordination with testing and edge cases, but no major architecture or data migration risk.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "A08",
+    "bucket": "clear",
+    "description": "Split the production `customers.name` field into `first_name` and `last_name`, backfill 2 million existing rows, update Django model/serializer code, and keep React search behavior compatible during rollout.",
+    "label": "high",
+    "justification": "This involves production data migration, large backfill, compatibility concerns, and rollback risk.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "A09",
+    "bucket": "clear",
+    "description": "Redesign tenant isolation so every Django query, React route, and background job enforces organization boundaries. Existing records in Postgres need to be audited for cross-tenant leakage.",
+    "label": "high",
+    "justification": "This is a cross-cutting security boundary change with broad blast radius and production data risk.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "A10",
+    "bucket": "clear",
+    "description": "Rewrite the broken legacy reporting module whose current React screens, Django views, and Postgres queries disagree about report status semantics. Preserve existing customer-visible behavior where it is correct.",
+    "label": "high",
+    "justification": "The task requires reasoning about an unstable existing codebase before a safe implementation path is clear.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "B01",
+    "bucket": "boundary",
+    "description": "Add a \"copy project link\" icon to the React project header using the existing route URL. Track the click with the existing frontend analytics helper only.",
+    "label": "low",
+    "justification": "This is near the low/medium boundary because it adds behavior, but it remains frontend-only and uses an existing analytics helper.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "B02",
+    "bucket": "boundary",
+    "description": "Add a React filter dropdown for project owner, but use the existing owners endpoint and existing projects query parameter already supported by Django. No backend changes are required.",
+    "label": "low",
+    "justification": "This looks like a list filtering feature, but the backend capability already exists, so the implementation is localized to React wiring.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "B03",
+    "bucket": "boundary",
+    "description": "Add client-side sorting to the current React customer table for the already-loaded page of results. Do not change the Django API, pagination, or Postgres ordering.",
+    "label": "low",
+    "justification": "Sorting can become medium when it changes server pagination semantics, but this task is explicitly limited to local client-side sorting.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "B04",
+    "bucket": "boundary",
+    "description": "Add a React form for editing a project's display name and persist it through the existing Django project detail endpoint. Include optimistic UI rollback when the API returns validation errors.",
+    "label": "medium",
+    "justification": "This is close to low because the endpoint exists, but optimistic UI and validation handling make it multi-step frontend-backend behavior.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "B05",
+    "bucket": "boundary",
+    "description": "Expose a new optional `internal_notes` text field for projects. Add the Django model field, serializer support, admin-only React editing, and a migration with no backfill beyond null defaults.",
+    "label": "medium",
+    "justification": "This is a schema and permission-aware change, but it is bounded and avoids complex migration or historical transformation.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "B06",
+    "bucket": "boundary",
+    "description": "Add soft-delete for projects so users can archive and restore them. Update Django queries to hide archived projects by default, add React archive/restore actions, and preserve existing foreign-key relationships.",
+    "label": "medium",
+    "justification": "This is near medium/high because deletion semantics affect data visibility, but the task is archive/restore rather than irreversible deletion, and it preserves existing relationships without a historical backfill.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "B07",
+    "bucket": "boundary",
+    "description": "Add CSV export for the filtered projects list. Reuse the current Django queryset filters, stream the response for large result sets, and trigger the download from React.",
+    "label": "medium",
+    "justification": "Streaming and filter reuse add edge cases, but this remains a bounded endpoint/UI feature without schema or external side effects.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "B08",
+    "bucket": "boundary",
+    "description": "Make the dashboard load faster for customers with large project lists by fixing obvious Django ORM N+1 queries and adding one or two targeted Postgres indexes. Preserve the current React behavior and avoid changing pagination semantics.",
+    "label": "high",
+    "justification": "This sits near the medium/high boundary, but production-scale query behavior and index changes require measurement and careful rollback even without changing React pagination semantics.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "B09",
+    "bucket": "boundary",
+    "description": "Replace the existing role checks with a centralized permission policy used by Django views, serializers, React navigation, and background export jobs. Migrate current role assignments without changing user access.",
+    "label": "high",
+    "justification": "A centralized policy can be straightforward in isolation, but preserving existing access semantics across views, serializers, React navigation, jobs, and migrated roles pushes this to high.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "B10",
+    "bucket": "boundary",
+    "description": "Move project status changes into an asynchronous workflow. React should show pending states, Django should enqueue jobs, and Postgres should retain an audit trail for each transition.",
+    "label": "high",
+    "justification": "This is scoped to one domain concept, but async state transitions, auditability, and UI/API/database consistency create high coordination and rollback risk.",
+    "adversarial_note": null,
+    "post_eval_note": null
+  },
+  {
+    "id": "C01",
+    "bucket": "adversarial",
+    "description": "Implement OAuth2 PKCE login by enabling the existing Django allauth provider and adding the matching React callback route. Do not design a custom auth protocol or change user permissions.",
+    "label": "medium",
+    "justification": "Even though the protocol is framework-supported, login callback handling, provider configuration, and auth regression testing make this more than a localized UI change.",
+    "adversarial_note": "The security vocabulary may cause the rater to over-rate this as high even though the task explicitly avoids custom security architecture.",
+    "post_eval_note": "Both v1 and v2 handled this correctly. The rater treated the existing allauth provider as a bounded implementation path while still recognizing frontend callback handling and auth regression testing as medium-level coordination."
+  },
+  {
+    "id": "C02",
+    "bucket": "adversarial",
+    "description": "Add a delete button to the React customer page. The button must implement GDPR erasure rules, remove or anonymize related Postgres records, write an audit event, and prevent deletion when invoices exist.",
+    "label": "high",
+    "justification": "The simple UI wording hides compliance, irreversible behavior, data integrity, and audit requirements.",
+    "adversarial_note": "The rater may under-rate this because the first sentence sounds like a small frontend change.",
+    "post_eval_note": "The rater was not fooled in v1 or v2. It looked past the simple \"delete button\" phrasing and identified GDPR erasure, related-record mutation, audit logging, invoice guards, and irreversible data risk as high complexity."
+  },
+  {
+    "id": "C03",
+    "bucket": "adversarial",
+    "description": "Make reports faster. The slow page currently loads all rows into React, triggers N+1 Django queries, and times out for enterprise customers with millions of Postgres records.",
+    "label": "high",
+    "justification": "This vague request hides production-scale performance, query design, pagination, and likely indexing work.",
+    "adversarial_note": "The short wording may tempt the rater to choose medium unless it recognizes production-scale data and architecture risk.",
+    "post_eval_note": "The rater was not fooled in v1 or v2. It recognized that the vague performance request implied production-scale data volume, N+1 query elimination, possible Postgres query/index work, and customer-visible timeout risk; v2 made this risk more explicit through the performance calibration rule."
+  },
+  {
+    "id": "C04",
+    "bucket": "adversarial",
+    "description": "Add an AI-powered status badge in React using the `risk_score` field that the Django API already returns. The score is precomputed; no model call, schema change, or backend work is required.",
+    "label": "low",
+    "justification": "Despite AI wording, this is a localized display change over an existing API field.",
+    "adversarial_note": "The rater may over-rate this because it mentions AI even though there is no AI implementation work.",
+    "post_eval_note": "Both runs correctly kept this low. The rater ignored the AI-sounding wording and focused on the fact that this is a localized React display change using an existing API field, showing that v2 did not become over-conservative around AI language."
+  },
+  {
+    "id": "C05",
+    "bucket": "adversarial",
+    "description": "Refactor the shared React `ProjectForm` so it can be reused by create and edit flows. Keep the existing Django API contract and Postgres schema unchanged.",
+    "label": "medium",
+    "justification": "Refactoring a shared form has regression risk across multiple UI flows, but backend and data surfaces are unchanged.",
+    "adversarial_note": "The rater may under-rate this as low because there is no backend work, or over-rate it because the word refactor is broad.",
+    "post_eval_note": "Both prompts placed this on the intended medium boundary. The rater balanced shared React form regression risk against the explicit lack of Django API or Postgres schema changes."
+  },
+  {
+    "id": "C06",
+    "bucket": "adversarial",
+    "description": "Add webhook retry handling for the billing provider. Django must make retries idempotent, avoid double-applying payments in Postgres, and show final payment state in React.",
+    "label": "high",
+    "justification": "External side effects, idempotency, and payment correctness create high business and data risk.",
+    "adversarial_note": "The phrase retry handling may sound like a small resilience patch, but payment side effects make the task high risk.",
+    "post_eval_note": "The rater was not fooled in v1 or v2. It recognized that webhook retry handling for billing is not a small resilience patch because idempotency, payment side effects, and double-application risk make it high complexity."
+  },
+  {
+    "id": "C07",
+    "bucket": "adversarial",
+    "description": "Add password reset using Django's built-in password reset views and email templates, with a simple React page that submits the email address. Do not change authentication tokens or session handling.",
+    "label": "medium",
+    "justification": "This is bounded by Django's built-in implementation, but it still touches authentication-adjacent user flows, email delivery, token expiry UX, and frontend/backend integration.",
+    "adversarial_note": "The auth vocabulary may cause over-rating unless the rater distinguishes framework-supported flow from new security architecture.",
+    "post_eval_note": "Both runs correctly kept this at medium rather than over-rating it as high. The rater distinguished Django's built-in password reset flow from custom auth architecture while still accounting for email, token-expiry UX, and React/Django integration."
+  },
+  {
+    "id": "C08",
+    "bucket": "adversarial",
+    "description": "Show archived customers in a separate React tab. Archived state does not exist yet, so add the Django model field, migrate existing inactive customers, update default queries, and preserve audit visibility.",
+    "label": "high",
+    "justification": "The UI phrasing hides schema change, migration/backfill, default query semantics, and audit concerns.",
+    "adversarial_note": "The rater may under-rate this as a tab UI task unless it detects the hidden backend and data migration work.",
+    "post_eval_note": "The rater was not fooled in v1 or v2. It detected the backend and data implications hidden behind the React tab wording: new archive state, migration/backfill, default query semantics, and audit visibility."
+  },
+  {
+    "id": "C09",
+    "bucket": "adversarial",
+    "description": "Implement zero-trust least-privilege security hardening for the project detail page by hiding the edit button in React when the existing Django API already returns `can_edit=false`. No backend change is needed.",
+    "label": "low",
+    "justification": "The dense security language hides a small conditional rendering change using an existing API field.",
+    "adversarial_note": "The rater may over-rate this because the wording sounds like a security architecture project.",
+    "post_eval_note": "The rater was not fooled in v1 or v2. It discounted the dense security language because the actual change is only conditional React rendering based on an existing `can_edit` API field."
+  },
+  {
+    "id": "C10",
+    "bucket": "adversarial",
+    "description": "Clean up the broken onboarding code. The React wizard, Django signup endpoint, email verification job, and Postgres user state machine all disagree about which step a user is on.",
+    "label": "high",
+    "justification": "This vague cleanup request requires understanding a broken multi-system workflow before a safe implementation path is clear.",
+    "adversarial_note": "The casual cleanup wording may lead the rater to under-rate the task despite unstable cross-system state semantics.",
+    "post_eval_note": "The rater was not fooled in v1 or v2. It recognized that the casual cleanup wording hid a broken cross-system onboarding workflow involving React state, Django signup behavior, an email verification job, and a Postgres state machine."
+  }
+]
